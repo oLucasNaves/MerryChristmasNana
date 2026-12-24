@@ -1,0 +1,569 @@
+/* Configurações gerais */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(#d96969, #a72c35);
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+
+/* Centralização do cartão */
+
+.container {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1800px;
+    overflow: hidden;
+    padding: 16px;
+}
+
+
+/* Dimensões do cartão */
+
+.card {
+    position: relative;
+    width: min(420px, 43vw);
+    aspect-ratio: 5 / 7;
+    flex-shrink: 0;
+    transform-style: preserve-3d;
+    cursor: pointer;
+    transition: transform 1.5s ease,
+                width 1.5s ease;
+}
+
+
+/* Capa do cartão */
+
+.card-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 1.5s ease;
+}
+
+
+/* Frente e verso da capa */
+
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    box-shadow: 0 10px 30px #0003;
+}
+
+.card-front {
+    background: #eaf1f4;
+    transform-style: preserve-3d;
+}
+
+
+/* Imagem de fundo */
+
+.card-bg {
+    position: absolute;
+    inset: 0;
+}
+
+.card-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+
+/* Título da capa */
+
+.title {
+    position: absolute;
+    top: 12%;
+    left: 5%;
+    width: 90%;
+    text-align: center;
+    color: #202020;
+    transform: translateZ(1px);
+    transition: transform 0.4s ease;
+}
+
+.title h2 {
+    font-size: clamp(18px, 3vw, 28px);
+}
+
+.title h1 {
+    font-size: clamp(23px, 4vw, 42px);
+    margin: 5px 0;
+}
+
+.title h3 {
+    font-size: clamp(14px, 2vw, 20px);
+}
+
+
+/* Imagens natalinas */
+
+.images {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform-style: preserve-3d;
+}
+
+.santa {
+    position: absolute;
+    width: 76%;
+    top: 38%;
+    left: 12%;
+    transform: translateZ(3px);
+    transition: transform 0.4s ease;
+}
+
+.tree {
+    position: absolute;
+    width: 56%;
+    bottom: 4%;
+    left: 22%;
+    transform: translateZ(2px);
+    transition: transform 0.4s ease;
+}
+
+
+/* Verso da capa - página esquerda */
+
+.card-back {
+    background: linear-gradient(
+        90deg,
+        #f5ead7,
+        #fffaf0
+    );
+
+    transform: rotateY(180deg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Moldura da fotografia */
+
+.photo-frame {
+    width: 85%;
+    background: white;
+    padding: 10px;
+    box-shadow: 0 5px 15px #0002;
+    transform: rotate(-3deg);
+    border-radius: 2px;
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+}
+
+.photo-frame p {
+    color: #862d35;
+    text-align: center;
+    font-size: 20px;
+    font-style: italic;
+    margin: 12px 0 5px;
+}
+
+
+/* Parte interna - página direita */
+
+.card-inside {
+    position: absolute;
+    inset: 0;
+    background: #fffaf0;
+    color: #862d35;
+    border-radius: 10px;
+    padding: 8%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px #0003;
+}
+
+.card-inside h2 {
+    font-size: 26px;
+    margin-bottom: 18px;
+}
+
+.card-inside p {
+    font-size: clamp(13px, 1.6vw, 19px);
+    line-height: 1.6;
+    margin: 12px 0;
+}
+
+.card-inside h3 {
+    margin-top: 18px;
+}
+
+
+/* Animação da abertura */
+
+.card.open {
+    transform: translateX(50%);
+}
+
+.card.open .card-cover {
+    transform: rotateY(-180deg);
+}
+
+
+/* Ocultar a foto duplicada */
+
+.mobile-photo {
+    display: none;
+}
+
+
+/* ====================================
+   ADAPTAÇÃO PARA CELULARES
+==================================== */
+
+@media (max-width: 650px) {
+
+    /* Cartão fechado */
+
+    .card {
+        width: min(330px, 85vw);
+        transition: width 1.5s ease,
+                    transform 1.5s ease;
+    }
+
+
+    /* Cartão aberto */
+
+    .card.open {
+        width: 43vw;
+        transform: translateX(50%);
+    }
+
+
+    /* Manter as duas páginas visíveis */
+
+    .card.open .card-cover {
+        transform: rotateY(-180deg);
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: transform 1.5s ease;
+    }
+
+
+    /* Título do cartão fechado */
+
+    .title h1 {
+        font-size: 32px;
+    }
+
+    .title h2 {
+        font-size: 23px;
+    }
+
+    .title h3 {
+        font-size: 16px;
+    }
+
+
+    /* Declaração de amor */
+
+    .card-inside {
+        padding: 10px;
+        justify-content: flex-start;
+    }
+
+    .card-inside h2 {
+        font-size: clamp(12px, 3.5vw, 17px);
+        margin-top: auto;
+        margin-bottom: 6px;
+    }
+
+    .card-inside p {
+        font-size: clamp(10px, 2.7vw, 14px);
+        line-height: 1.5;
+        margin: 6px 0;
+    }
+
+    .card-inside h3 {
+        font-size: clamp(11px, 3vw, 15px);
+        margin-top: 8px;
+        margin-bottom: auto;
+    }
+
+
+    /* Fotografia */
+
+    .photo-frame {
+        width: 85%;
+        padding: 5px;
+    }
+
+    .photo-frame img {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: contain;
+    }
+
+    .photo-frame p {
+        font-size: 11px;
+        margin: 5px 0;
+    }
+
+
+    /* Esconder fotografia duplicada */
+
+    .card .mobile-photo {
+        display: none;
+    }
+
+}
+/* Introdução: uma viagem de Natal */
+[hidden] { display: none !important; }
+body {
+    background: radial-gradient(ellipse, #0000 15%, #640b2440), url("bg.webp") center / cover fixed;
+}
+.journey {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 28px 14px;
+    text-align: center;
+    color: #fff7e8;
+    transition: opacity 650ms ease, transform 650ms ease;
+}
+.journey-content { width: min(760px, 100%); }
+.journey h1 {
+    font-size: clamp(24px, 4.1vw, 42px);
+    line-height: 1.2;
+    font-weight: 500;
+    text-shadow: 0 2px 12px #5d1129a0;
+}
+.journey-subtitle {
+    margin: 10px 0 24px;
+    font-size: clamp(15px, 2.5vw, 21px);
+    font-style: italic;
+}
+.journey-map {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    background: #06162b;
+    border: 1px solid #e9c67b;
+    border-radius: 15px;
+    box-shadow: 0 16px 36px #35081856;
+    overflow: hidden;
+    isolation: isolate;
+}
+.journey-background, .journey-trail {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.journey-background { object-fit: fill; }
+.journey-trail { pointer-events: none; z-index: 1; }
+.city {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 8.3%;
+    min-width: 34px;
+}
+.city-brasil { left: 17.5%; top: 60.8%; }
+.city-germany { left: 90.5%; top: 17.7%; }
+.city-portrait {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 2px solid #f6d48c;
+    border-radius: 50%;
+    box-shadow: 0 3px 12px #0007;
+}
+.city-brasil.traveling { z-index: 3; }
+.journey-plane {
+    position: absolute;
+    z-index: 4;
+    left: 105%;
+    top: 78%;
+    color: #ffe3a3;
+    font-size: clamp(20px, 4vw, 38px);
+    transform: translate(-50%, -50%);
+    line-height: 1;
+    filter: drop-shadow(0 0 7px #eac16d80);
+    opacity: 0;
+    pointer-events: none;
+}
+.journey-plane.flying { opacity: 1; }
+.arrival-heart {
+    position: absolute;
+    z-index: 4;
+    left: 85%;
+    top: 5%;
+    color: #ff8198;
+    font-size: clamp(24px, 5vw, 44px);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 500ms cubic-bezier(.22,1.6,.3,1);
+    text-shadow: 0 0 12px #f6c5a5;
+}
+.arrival-heart.visible { transform: translate(-50%, -50%) scale(1); }
+.journey-button {
+    display: inline-block;
+    border: 1px solid #f4d997;
+    border-radius: 999px;
+    background: #7d1831;
+    color: #fff4db;
+    padding: 13px 30px;
+    margin: 22px auto 0;
+    box-shadow: 0 6px 18px #510f2b45;
+    font: 600 18px Georgia, serif;
+    cursor: pointer;
+}
+.journey-button:hover { background: #9d2b48; }
+.journey-button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.journey-button:disabled { cursor: default; opacity: .8; }
+.journey-status { margin-top: 10px; min-height: 22px; font-size: 15px; font-style: italic; }
+.journey.departing { opacity: 0; transform: scale(1.025); pointer-events: none; }
+#christmas-card:not([hidden]) { animation: card-appear 750ms ease both; }
+@keyframes card-appear { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 480px) {
+    .journey { padding: 18px 8px; }
+    .journey-map { border-radius: 10px; }
+    .journey-subtitle { margin-bottom: 18px; }
+    .journey-button { margin-top: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .journey, .arrival-heart, #christmas-card:not([hidden]) { transition: none; animation: none; }
+}
+
+/* Controle da trilha sonora, disponível também depois da viagem */
+.music-toggle {
+    position: fixed;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 100;
+    min-width: 48px;
+    min-height: 44px;
+    padding: 9px 12px;
+    color: #fff4db;
+    background: #7d1831e8;
+    border: 1px solid #f4d997;
+    border-radius: 999px;
+    box-shadow: 0 3px 10px #0003;
+    font: 600 16px Georgia, serif;
+    cursor: pointer;
+}
+.music-toggle:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+
+
+/* Segunda página: cartão e botão em regiões separadas */
+#christmas-card:not([hidden]) {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+}
+#christmas-card .container {
+    flex: 1 0 auto;
+    min-height: 0 !important;
+    padding: 16px;
+}
+.card-actions {
+    flex: 0 0 auto;
+    min-height: 76px;
+    padding: 10px 16px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.next-letter, .back-to-card {
+    display: block;
+    position: static;
+    transform: none;
+    max-width: 100%;
+    padding: 13px 22px;
+    border: 1px solid #f4d997;
+    border-radius: 999px;
+    background: #862d35;
+    color: #fffaf0;
+    font: 600 16px/1.4 Georgia, serif;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px #0002;
+}
+.next-letter:hover, .back-to-card:hover { background: #a13b48; }
+.next-letter:focus-visible, .back-to-card:focus-visible, .card:focus-visible {
+    outline: 3px solid #f4d997;
+    outline-offset: 4px;
+}
+@media (min-width: 651px) {
+    #christmas-card .card {
+        /* Reserve space for the button even on shorter desktop screens. */
+        width: min(420px, 42vw, max(200px, calc(71.42svh - 100px)));
+    }
+}
+@media (max-width: 650px) {
+    .card-actions { min-height: 120px; padding-bottom: 60px; }
+    .next-letter { font-size: 14px; }
+}
+
+/* Terceira página: carta em português */
+#portuguese-letter:not([hidden]) {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 28px 16px 76px;
+    animation: card-appear 650ms ease both;
+}
+.letter {
+    width: min(680px, 100%);
+    padding: clamp(24px, 6vw, 56px);
+    border-radius: 14px;
+    background: #fffaf0;
+    color: #862d35;
+    box-shadow: 0 12px 32px #0003;
+    text-align: center;
+}
+.letter h1 { font-size: clamp(26px, 5vw, 38px); margin-bottom: 22px; }
+.letter p { font-size: clamp(16px, 2.6vw, 19px); line-height: 1.8; margin: 20px 0; }
+.letter img {
+    width: min(210px, 75%);
+    height: auto;
+    border: 5px solid white;
+    border-radius: 6px;
+    box-shadow: 0 4px 16px #0002;
+    display: block;
+    margin: 24px auto;
+}
+.letter h3 { font-size: 18px; margin-top: 22px; }
+@media (prefers-reduced-motion: reduce) {
+    #portuguese-letter:not([hidden]) { animation: none; }
+}

@@ -1,0 +1,11 @@
+COMO USAR
+Abra index.html no navegador ou publique todos os arquivos juntos.
+1. Clique em Komm zu mir. Sua foto viaja junto com o avião durante 30 segundos, enquanto a música toca.
+2. Ao chegar, aparece o cartão de Natal. Clique na capa para abrir o cartão em alemão.
+3. O botão Ainda tenho algo para te dizer aparece abaixo do cartão. Clique para abrir a carta em português.
+4. Você pode voltar ao cartão e pausar ou retomar a música pelo botão no canto da tela.
+
+COMO EDITAR
+No index.html, procure o comentário "Terceira página" e troque os parágrafos de exemplo da carta pelo seu texto.
+Para alterar o tempo do voo, edite 30000 no journey.js (milissegundos).
+Lucas.png, Ana-Laura.png, mapa.png e musica.mp3 são os mesmos recursos da versão anterior.

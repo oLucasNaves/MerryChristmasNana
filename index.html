@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frohe Weihnachten, meine Liebe!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <audio id="musica" src="musica.mp3" preload="auto" loop></audio>
+  <button id="music-toggle" class="music-toggle" type="button" hidden aria-label="Musik abspielen" title="Musik abspielen">♫</button>
+  <main class="journey" id="journey" aria-labelledby="journey-title">
+    <div class="journey-content">
+      <h1 id="journey-title">Egal, wie weit du entfernt bist...</h1>
+      <p class="journey-subtitle">Mein Herz findet immer den Weg zu dir.</p>
+      <div class="journey-map" id="journey-map">
+        <img class="journey-background" src="mapa.png" alt="Ilustrierte Karte zwischen Brasilien und Deutschland">
+        <canvas class="journey-trail" id="journey-trail" aria-hidden="true"></canvas>
+        <div class="city city-brasil" id="traveler">
+          <img class="city-portrait" src="Lucas.png" alt="Lucas">
+          <span class="journey-plane" id="journey-plane" aria-hidden="true">✈</span>
+        </div>
+        <div class="city city-germany" id="destination">
+          <img class="city-portrait" src="Ana-Laura.png" alt="Ana Laura">
+        </div>
+        <span class="arrival-heart" id="arrival-heart" aria-hidden="true">♥</span>
+      </div>
+      <button class="journey-button" id="journey-button" type="button">Komm zu mir ❤️</button>
+      <p class="journey-status" id="journey-status" aria-live="polite"></p>
+    </div>
+  </main>
+  <section id="christmas-card" hidden aria-label="Weihnachtskarte">
+  <div class="container">
+  <div class="card" role="button" tabindex="0" aria-label="Abrir ou fechar o cartão" aria-expanded="false">
+
+    <!-- Parte interna do cartão -->
+    <div class="card-inside">
+
+    <!-- Foto exclusiva para celular -->
+    <div class="mobile-photo">
+        <img src="us.webp" alt="Nós dois">
+        <p>Du und ich. ♡</p>
+    </div>
+
+    <h2>Meine Liebe ❤️</h2>
+
+    <p>
+        Egal, wie weit du von mir entfernt bist,
+        mein Herz hat bei dir sein Zuhause gefunden.
+    </p>
+
+    <p>
+        Mein schönstes Geschenk ist es,
+        dich in meinem Leben zu haben.
+    </p>
+
+    <p>
+    Unter all den Geschenken, die das Leben mir gegeben hat, bist du mein schönstes.
+    </p>
+
+    <h3>Ich liebe dich, Meine Nanis!</h3>
+
+</div>
+
+    <!-- Capa do cartão -->
+    <div class="card-cover">
+      <div class="card-front">
+
+        <div class="card-bg">
+          <img src="card-bg.webp" alt="">
+        </div>
+
+        <div class="title">
+          <h2>Feliz</h2>
+          <h1>Natal Meu Amor</h1>
+          <h3>Ich liebe dich sehr</h3>
+        </div>
+
+        <div class="images">
+          <img src="santa.webp" class="santa" alt="">
+          <img src="tree.webp" class="tree" alt="">
+        </div>
+
+      </div>
+
+      <div class="card-back">
+    <div class="photo-frame">
+
+        <img src="us.webp" alt="Nós dois">
+
+        <p>Du und ich. ♡</p>
+
+    </div>
+</div>
+    </div>
+
+  </div>
+</div>
+
+    <footer class="card-actions">
+      <button class="next-letter" id="next-letter" type="button" hidden>
+        Ainda tenho algo para te dizer... ❤️
+      </button>
+    </footer>
+  </section>
+
+  <section id="portuguese-letter" lang="pt-BR" hidden aria-labelledby="letter-title">
+    <article class="letter">
+      <h1 id="letter-title" tabindex="-1">Meu amor ❤️</h1>
+      <p>
+        Eu te amo muito, estou muito feliz nesse momento, dentre tantos pedidos na vida você com certeza é o presente da minha oração mais sincera.
+      </p>
+      <p>
+        A distância e a saudade são complicadas, mas como dizia Santa Terezinha, é justo que muito custe aquilo que muito vale, aproveite muito o Natal, depois me conta tudo.
+      </p>
+      <p>
+        Para eu dizer o quanto te amo, faltariam teclas, canetas, papéis e até mesmo a vida porque te amo com minha alma que é eterna.
+      </p>
+      <img src="us.webp" alt="Lucas e Ana Laura">
+      <h3>Com amor, Lucas Naves, seu preto.</h3>
+    </article>
+    <button class="back-to-card" id="back-to-card" type="button">Voltar ao cartão</button>
+  </section>
+  <script src="journey.js"></script>
+  <script type="text/javascript">
+    const container = document.querySelector(".container");
+const card = document.querySelector(".card");
+const title = document.querySelector(".title");
+const santa = document.querySelector(".santa");
+const tree = document.querySelector(".tree");
+
+// Efeito de rotação
+container.addEventListener("mousemove", (rotate) => {
+    if (card.classList.contains("open")) return;
+
+    let x = (innerWidth / 2 - rotate.pageX) / 15;
+    let y = (innerHeight / 2 - rotate.pageY) / 15;
+
+    card.style.transform = 
+        `rotateY(${x}deg) rotateX(${y}deg)`;
+});
+
+// Efeitos 3D
+container.addEventListener("mouseenter", () => {
+    if (card.classList.contains("open")) return;
+
+    santa.style.transform = "translate3d(0, 0, 160px)";
+    title.style.transform = "translate3d(0, 0, 220px)";
+    tree.style.transform = "translate3d(0, 0, 160px)";
+
+    card.style.transition = "transform 0.1s ease";
+});
+
+// Restaurar posição original
+function resetCard() {
+    // Remover as propriedades inline para permitir a abertura pelo CSS.
+    card.style.transform = "";
+    card.style.transition = "";
+
+    title.style.transform = "translate3d(0, 0, 0)";
+    santa.style.transform = "translate3d(0, 0, 0)";
+    tree.style.transform = "translate3d(0, 0, 0)";
+}
+
+container.addEventListener("mouseleave", resetCard);
+
+// Abrir e fechar o cartão e mostrar o botão apenas quando estiver aberto.
+const nextLetterButton = document.getElementById("next-letter");
+const portugueseLetter = document.getElementById("portuguese-letter");
+const backToCard = document.getElementById("back-to-card");
+
+function toggleCard() {
+    resetCard();
+    const isOpen = card.classList.toggle("open");
+    card.setAttribute("aria-expanded", String(isOpen));
+    nextLetterButton.hidden = !isOpen;
+}
+
+card.addEventListener("click", toggleCard);
+card.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleCard();
+    }
+});
+
+nextLetterButton.addEventListener("click", () => {
+    document.getElementById("christmas-card").hidden = true;
+    portugueseLetter.hidden = false;
+    window.scrollTo(0, 0);
+    document.getElementById("letter-title").focus({ preventScroll: true });
+});
+
+backToCard.addEventListener("click", () => {
+    portugueseLetter.hidden = true;
+    document.getElementById("christmas-card").hidden = false;
+    window.scrollTo(0, 0);
+    nextLetterButton.focus({ preventScroll: true });
+});
+  </script>
+</body>
+
+</html>
